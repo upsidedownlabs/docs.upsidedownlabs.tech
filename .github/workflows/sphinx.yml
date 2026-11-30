@@ -2,7 +2,7 @@ name: "Sphinx: Render docs"
 
 on: 
   push:
-    branches: ["*"]
+    branches: ["**"]
 
 jobs:
   build:
@@ -39,7 +39,17 @@ jobs:
       with:
         name: docs
         path: _build/html/
+    - name: Check deployment branch
+      id: deploy-branch
+      shell: bash
+      run: |
+        if [ "$GITHUB_REF" = "refs/heads/main" ]; then
+          echo "is_main=true" >> "$GITHUB_OUTPUT"
+        else
+          echo "is_main=false" >> "$GITHUB_OUTPUT"
+        fi
     - name: Deploy HTML
+      if: steps.deploy-branch.outputs.is_main == 'true'
       uses: peaceiris/actions-gh-pages@v3
       with:
         github_token: ${{ secrets.GITHUB_TOKEN }}
