@@ -73,7 +73,7 @@ Images below shows a quick overview of the hardware design.
 
     PCB Back
 
-.. figure:: media/Muscle-BioAmp-Patchy-Assembled-Front.*
+.. figure:: media/Muscle-BioAmp-Patchy.*
     :align: center
     :width: 60%
 
@@ -179,9 +179,6 @@ Step 6: Upload the code
 :fab:`github;pst-color-primary` `EMG Filter <https://github.com/upsidedownlabs/Muscle-BioAmp-Arduino-Firmware/blob/main/02_EMG_Filter/02_EMG_Filter.ino>`_
 
 :fab:`github;pst-color-primary` `EMG Envelope <https://github.com/upsidedownlabs/Muscle-BioAmp-Arduino-Firmware/blob/main/03_EMG_Envelope/03_EMG_Envelope.ino>`_
-
-.. figure:: media/setup.*
-    :align: center
 
 - Go to ``Tools`` menu, navigate to ``Board``, and select **Arduino UNO Development Board** (UNO R3/ R4/ Minima/ WiFi or any other board). 
 - In the same menu, select the ``Port`` to which your Arduino Uno is connected. 
