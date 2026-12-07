@@ -16,10 +16,13 @@ Muscle BioAmp Patchy
 Overview
 **********
 
-Muscle BioAmp Patchy is a wearable ElectroMyoGraphy or EMG sensor that snaps directly to gel electrodes and connects to your 
-muscle like a patch. It comes with reverse polarity protection, power indicator, onboard snap connectors, and Upside Down Labs'
-powerful BioAmp sensing technology for precise muscle signal recording. This enables you to easily integrate this sensor in your EMG-
-based Human-Computer Interface (HCI) easily.
+Muscle BioAmp Patchy is a wearable electromyography (EMG) sensor. EMG records the small electrical
+signals your muscles make when you tighten them. Patchy snaps directly onto gel electrodes that stick
+to your skin, so you can wear it like a patch.
+
+Patchy has reverse polarity protection, a power indicator, and onboard snap connectors. It uses
+Upside Down Labs' BioAmp sensing technology to record muscle signals precisely. You can use those
+signals as input for a human-computer interface (HCI), such as a game you control by flexing a muscle.
 
 .. figure:: media/Patchy-All-Colors.*
     :align: center
@@ -64,19 +67,19 @@ The images below show the hardware design.
 
 .. figure:: media/PCB-Front.*
     :align: center
-    :alt: Front PCB layout showing the IN+ and IN− snaps and the VCC, GND, OUT, and REF pin labels.
+    :alt: Front PCB layout showing the IN+ and IN- snap mounting holes and the VCC, GND, OUT, and REF pin labels.
     :width: 60%
 
     PCB Front
 
 .. figure:: media/PCB-Back.*
     :align: center
-    :alt: Rear PCB layout showing the two electrode snaps and the REF, OUT, GND, and VCC pin labels.
+    :alt: Rear PCB layout showing the two electrode snap mounting holes and the REF, OUT, GND, and VCC pin labels.
     :width: 60%
 
     PCB Back
 
-.. figure:: media/patchy-assembled-board-guide.*
+.. figure:: media/patchy-assembled-board-guide.jpg
     :align: center
     :alt: Both faces of the assembled red Patchy board, showing the electrode snaps, components, and pin header.
     :width: 60%
@@ -86,9 +89,10 @@ The images below show the hardware design.
 Contents of the kit
 ********************
 
-.. figure:: media/kit-contents.*
+.. figure:: media/kit-contents.jpg
     :align: center
-    :alt: Patchy kit contents showing one board, one 3-pin cable with a reference lead, six gel electrodes, and four alcohol swabs.
+    :alt: One Patchy board, one cable with a four-position Patchy plug, three Arduino leads and
+          a separate reference snap, six gel electrodes, and four alcohol swabs.
 
 We have made a complete unboxing video of the kit. Please find the link below: 
 
@@ -104,6 +108,10 @@ Software requirements
    - Latest Version (v2.3.8+): `Arduino IDE Latest Version Download <https://www.arduino.cc/en/software>`_ `(Recommended for faster compilation and enhanced support for the latest Arduino UNO Development Boards)`
    
    - Legacy Version (v1.8.19): `Arduino IDE v1.8.19 (legacy IDE) Download <https://www.arduino.cc/en/software>`_  `(For Real-time signal visualization using a better built-in Serial Plotter)`
+
+.. tip:: Use Arduino IDE 2.3.8 or newer to upload your sketch in Step 6. To follow the built-in Serial
+   Plotter walkthrough in Step 7, switch to Arduino IDE 1.8.19. The walkthrough uses the older plotter,
+   so the menus and controls shown there match that version.
 
 .. figure:: ../../../kits/diy-neuroscience/basic/media/arduino-ide.*
     :align: center
@@ -133,16 +141,38 @@ Using the kit
 Step 1: Connect reference cable
 =================================
 
-Connect the reference cable to the Muscle BioAmp Patchy as shown in the diagram.
+1. Orient the **supplied cable plug** to match the labels printed on the Patchy board.
+   On the supplied four-wire cable shown here, red connects to ``VCC``, black to ``GND``,
+   yellow to ``OUT``, and white (the reference snap lead) to ``REF``.
+2. Push the plug onto the header so all four pins are engaged. The white wire ends in the loose
+   snap for the reference electrode.
 
-.. figure:: media/ref-cable-connection.*
+.. figure:: media/ref-cable-connection.jpg
     :align: center
     :alt: Patchy board and cable connector held next to each other, with the connector facing the board pin header.
+
+    Orient the plug before fitting it to the board.
+
+.. only:: html
+
+    .. figure:: media/patchy-electrode-connection.webp
+        :align: center
+        :alt: Supplied cable plugged into the Patchy header at VCC, GND, OUT, and REF, with the separate reference snap visible.
+
+        Cable fully seated, with the separate reference snap ready for its gel electrode.
+
+.. only:: not html
+
+    .. figure:: media/patchy-electrode-connection.jpg
+        :align: center
+        :alt: Supplied cable plugged into the Patchy header at VCC, GND, OUT, and REF, with the separate reference snap visible.
+
+        Cable fully seated, with the separate reference snap ready for its gel electrode.
 
 Step 2: Connecting sensor to gel electrodes
 ================================================
 
-1. Snap one gel electrode onto the sensor's IN+ connector and a second gel electrode onto its IN− connector.
+1. Snap one gel electrode onto the sensor's ``IN+`` connector and a second gel electrode onto its ``IN-`` connector.
 2. Leave the plastic backing on both electrodes until Step 4.
 
 Step 3: Skin Preparation
@@ -158,12 +188,39 @@ Step 4: Electrode Placements
 1. Peel the plastic backing off the two gel electrodes attached to the sensor. Place both electrodes over the forearm muscle you want to record from.
 2. Snap a third gel electrode onto the reference cable. Peel off its plastic backing and place the reference electrode on the bony part of your elbow.
 
-This setup records surface EMG from forearm muscles. To record from another muscle, place IN+ and IN− over that muscle and place REF on a bony area.
+Use the photo below to check the placement: the two pads on the board sit over the forearm muscle,
+and the pad on the loose reference snap sits at the elbow.
+
+This setup records surface EMG from forearm muscles. To record from another muscle, place ``IN+`` and
+``IN-`` over that muscle and place ``REF`` on a bony area.
+
+.. only:: html
+
+    .. figure:: media/patchy-on-hand.webp
+        :align: center
+        :alt: Patchy attached to two gel electrodes over the forearm, with a separate reference electrode on the bony part of the elbow.
+
+        Forearm electrode placement with the reference on the elbow.
+
+.. only:: not html
+
+    .. figure:: media/patchy-on-hand.jpg
+        :align: center
+        :alt: Patchy attached to two gel electrodes over the forearm, with a separate reference electrode on the bony part of the elbow.
+
+        Forearm electrode placement with the reference on the elbow.
 
 Step 5: Connect Arduino UNO R3
 =================================
 
-Connect ``VCC`` to ``5V``, ``GND`` to ``GND``, and ``OUT`` to ``Analog pin A0`` of your Arduino UNO via jumper cables provided by us. If you are connecting ``OUT`` to any other analog pin, then you will have to change the INPUT PIN in the arduino sketch accordingly.
+Look for these labels on the Arduino UNO R3. Connect the three wires shown in the wiring diagram:
+
+- **Red**, from Patchy ``VCC``: Arduino ``5V``.
+- **Black**, from Patchy ``GND``: Arduino ``GND``.
+- **Yellow**, from Patchy ``OUT``: Arduino analog pin ``A0``.
+
+Use the supplied jumper cables. The white wire goes to the reference electrode, not to the Arduino.
+If you connect ``OUT`` to a different analog input, change the input pin in the Arduino sketch to match.
 
 .. figure:: media/pathcy-arduino-connections.*
     :align: center
@@ -171,7 +228,7 @@ Connect ``VCC`` to ``5V``, ``GND`` to ``GND``, and ``OUT`` to ``Analog pin A0`` 
 
     Connections with Arduino UNO R3
 
-.. note:: For demonstration purposes we are showing connections of the sensor with Arduino UNO R3 but you can use any other development board or a standalone ADC of your choice.
+.. note:: This wiring example is for an Arduino UNO R3. If you use a different board or an analog-to-digital converter (ADC), check its pin labels and voltage limits before copying these connections.
 
 Step 6: Upload the code
 ===========================
@@ -207,6 +264,9 @@ Step 7: Visualizing the EMG signals
     Visualizing EMG signals on Chords Web
 
 Now flex your arm to visualize the muscle signals in real-time on your laptop.
+
+Try making a fist and then relaxing your hand. Watch how the trace changes as the muscles in your
+forearm tighten and relax.
 
 2. **Using Arduino legacy v1.8.19** 
    
