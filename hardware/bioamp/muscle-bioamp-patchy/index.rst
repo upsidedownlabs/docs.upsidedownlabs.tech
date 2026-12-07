@@ -189,7 +189,8 @@ Step 4: Electrode Placements
 2. Snap a third gel electrode onto the reference cable. Peel off its plastic backing and place the reference electrode on the bony part of your elbow.
 
 Use the photo below to check the placement: the two pads on the board sit over the forearm muscle,
-and the pad on the loose reference snap sits at the elbow.
+and the pad on the loose reference snap sits at the elbow. The photo uses a separate red reference
+lead. With the supplied cable from Step 1, use the white ``REF`` lead instead.
 
 This setup records surface EMG from forearm muscles. To record from another muscle, place ``IN+`` and
 ``IN-`` over that muscle and place ``REF`` on a bony area.
@@ -237,7 +238,13 @@ Step 6: Upload the code
 
 - Connect your **Arduino UNO Development Board** to your laptop using the USB cable. 
 
-- Copy paste any one of the arduino sketches given below in ``Arduino IDE latest version (v2.3.8+)``:
+- Choose the sketch for the viewer you want to use, then open it in Arduino IDE 2.3.8 or newer.
+
+  - **Chords Web:** For the Arduino UNO R3 shown in Step 5, use the
+    `Chords sketch for Arduino UNO R3 <https://github.com/upsidedownlabs/Chords-Arduino-Firmware/blob/main/AVR-NANO-UNO-MEGA/AVR-NANO-UNO-MEGA.ino>`_.
+    For a different board, find its sketch in the
+    `Chords Arduino Firmware supported boards table <https://github.com/upsidedownlabs/Chords-Arduino-Firmware#supported-boards>`_.
+  - **Arduino Serial Plotter:** Choose one of the two EMG sketches below.
     
 :fab:`github;pst-color-primary` `EMG Filter <https://github.com/upsidedownlabs/Muscle-BioAmp-Arduino-Firmware/blob/main/02_EMG_Filter/02_EMG_Filter.ino>`_
 
