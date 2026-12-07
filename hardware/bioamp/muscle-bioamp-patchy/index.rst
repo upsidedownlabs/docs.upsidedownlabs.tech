@@ -17,12 +17,13 @@ Overview
 **********
 
 Muscle BioAmp Patchy is a wearable ElectroMyoGraphy or EMG sensor that snaps directly to gel electrodes and connects to your 
-muscle like a patch. It comes with reverse polarity projection, power indicator, onboard snap connectors, and Upside Down Labs' 
+muscle like a patch. It comes with reverse polarity protection, power indicator, onboard snap connectors, and Upside Down Labs'
 powerful BioAmp sensing technology for precise muscle signal recording. This enables you to easily integrate this sensor in your EMG-
 based Human-Computer Interface (HCI) easily.
 
 .. figure:: media/Patchy-All-Colors.*
     :align: center
+    :alt: Muscle BioAmp Patchy boards in several colors.
 
 Features & Specifications
 **************************
@@ -58,23 +59,26 @@ Features & Specifications
 Hardware
 *********
 
-Images below shows a quick overview of the hardware design.
+The images below show the hardware design.
 
 
 .. figure:: media/PCB-Front.*
     :align: center
+    :alt: Front PCB layout showing the IN+ and IN− snaps and the VCC, GND, OUT, and REF pin labels.
     :width: 60%
 
     PCB Front
 
 .. figure:: media/PCB-Back.*
     :align: center
+    :alt: Rear PCB layout showing the two electrode snaps and the REF, OUT, GND, and VCC pin labels.
     :width: 60%
 
     PCB Back
 
-.. figure:: media/Muscle-BioAmp-Patchy.*
+.. figure:: media/patchy-assembled-board-guide.*
     :align: center
+    :alt: Both faces of the assembled red Patchy board, showing the electrode snaps, components, and pin header.
     :width: 60%
 
     Assembled PCB
@@ -84,6 +88,7 @@ Contents of the kit
 
 .. figure:: media/kit-contents.*
     :align: center
+    :alt: Patchy kit contents showing one board, one 3-pin cable with a reference lead, six gel electrodes, and four alcohol swabs.
 
 We have made a complete unboxing video of the kit. Please find the link below: 
 
@@ -106,7 +111,7 @@ Software requirements
 
 2. **Chords Web Visualizer**
    
-   Use `Chords Web <https://chords.upsidedownlabs.tech>`_, our custom web interface designed to visualize biopotential signals data directly in your browser. `(Plug-and-play signal visualization directly in any modern web browser.)` Flash the `Chords-Arduino-Firmware <https://github.com/upsidedownlabs/chords-arduino-firmware>`_ on your board to visualize signals on Chords Web.
+   Use `Chords Web <https://chords.upsidedownlabs.tech>`_ to visualize biopotential signals in your browser. To use it, upload `Chords Arduino Firmware <https://github.com/upsidedownlabs/chords-arduino-firmware>`_ in Step 6 instead of the Arduino Serial Plotter examples.
    
    .. figure:: ../../../software/chords/chords-web/media/chords_landing_page.*
     :align: center
@@ -123,6 +128,8 @@ Software requirements
 Using the kit
 ****************
 
+.. warning:: Before attaching electrodes or connecting the Arduino to the laptop by USB, unplug the laptop charger and disconnect any mains-powered peripherals from the setup. Keep the laptop on battery while the electrodes are attached, including during uploads, reconnections, and recording. Remove the electrodes and disconnect Arduino USB before reconnecting the charger or mains-powered peripherals.
+
 Step 1: Connect reference cable
 =================================
 
@@ -130,15 +137,13 @@ Connect the reference cable to the Muscle BioAmp Patchy as shown in the diagram.
 
 .. figure:: media/ref-cable-connection.*
     :align: center
+    :alt: Patchy board and cable connector held next to each other, with the connector facing the board pin header.
 
 Step 2: Connecting sensor to gel electrodes
 ================================================
 
-Snap the Muscle BioAmp Patchy on the gel electrodes (Don't peel the plastic backing from the electrodes at this moment).
-
-.. figure:: media/patchy-electrode-connection.*
-    :width: 80%
-    :align: center
+1. Snap one gel electrode onto the sensor's IN+ connector and a second gel electrode onto its IN− connector.
+2. Leave the plastic backing on both electrodes until Step 4.
 
 Step 3: Skin Preparation
 =============================
@@ -150,12 +155,10 @@ For more information, please check out detailed step by step :ref:`skin-preparat
 Step 4: Electrode Placements
 ==============================
 
-Now peel off the plastic backing from the gel electrodes and place the Muscle BioAmp Patchy on the targeted muscle and the reference on the bony part of your elbow as shown in the diagram.
+1. Peel the plastic backing off the two gel electrodes attached to the sensor. Place both electrodes over the forearm muscle you want to record from.
+2. Snap a third gel electrode onto the reference cable. Peel off its plastic backing and place the reference electrode on the bony part of your elbow.
 
-.. figure:: media/patchy-on-hand.*
-    :align: center
-
-.. note:: In this demonstration we are recording EMG signals from the ulnar nerve, but you can record EMG from other areas as well (biceps, triceps, legs, jaw etc) as per your project requirements. Just make sure to place the IN+, IN- electrodes on the targeted muscle and REF on a bony part.
+This setup records surface EMG from forearm muscles. To record from another muscle, place IN+ and IN− over that muscle and place REF on a bony area.
 
 Step 5: Connect Arduino UNO R3
 =================================
@@ -164,6 +167,7 @@ Connect ``VCC`` to ``5V``, ``GND`` to ``GND``, and ``OUT`` to ``Analog pin A0`` 
 
 .. figure:: media/pathcy-arduino-connections.*
     :align: center
+    :alt: Wiring diagram showing Patchy VCC to Arduino Uno 5V, GND to GND, and OUT to A0, with the reference electrode at the elbow.
 
     Connections with Arduino UNO R3
 
@@ -171,6 +175,8 @@ Connect ``VCC`` to ``5V``, ``GND`` to ``GND``, and ``OUT`` to ``Analog pin A0`` 
 
 Step 6: Upload the code
 ===========================
+
+.. warning:: Confirm the laptop is running on battery with the charger and mains-powered peripherals disconnected before connecting or reconnecting Arduino USB.
 
 - Connect your **Arduino UNO Development Board** to your laptop using the USB cable. 
 
@@ -182,10 +188,10 @@ Step 6: Upload the code
 
 - Go to ``Tools`` menu, navigate to ``Board``, and select **Arduino UNO Development Board** (UNO R3/ R4/ Minima/ WiFi or any other board). 
 - In the same menu, select the ``Port`` to which your Arduino Uno is connected. 
-- **Tip:** To find the correct **COM Port**, disconnect your board and reopen the menu. The entry that disappears should be the right COM port. 
+- **Tip:** If several ports are listed, unplug the Arduino USB cable and note which entry disappears. With the laptop still on battery, reconnect the Arduino and select the port that reappears.
 - ``Upload`` the code.
 
-.. warning:: For the best signal acquisition, ensure your laptop is not connected to a charger and maintain a distance of at least 5m from any AC appliances, read more about :ref:`Tips for better signal acquisition <tips-for-best-signal-acquisition>`.
+.. tip:: For better signal acquisition, stay at least 5 meters from AC-powered appliances. See :ref:`Tips for better signal acquisition <tips-for-best-signal-acquisition>`.
 
 Step 7: Visualizing the EMG signals
 ======================================
@@ -213,7 +219,7 @@ Now flex your arm to visualize the muscle signals in real-time on your laptop.
 
 .. figure:: media/patchy-emg.*
     :align: center
-    :alt: Visualizing EMG signals on Arduino IDE v1.8.x
+    :alt: Forearm recording setup with Patchy, an Arduino Uno, and the EMG trace on a laptop.
 
     Visualizing EMG signals on Arduino IDE v1.8.x
 
