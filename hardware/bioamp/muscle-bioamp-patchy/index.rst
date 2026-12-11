@@ -301,8 +301,8 @@ Using Chords Web
 
 For quick real-time visualization right from your browser, open
 `Chords Web <https://chords.upsidedownlabs.tech/>`__. Close any Arduino Serial Monitor or
-Serial Plotter window using the port. In Chords Web, click **Serial**, select the Arduino's
-port, and click **Connect**. With ``OUT`` wired to ``A0``, look at **Channel 1**.
+Serial Plotter window using the port. In Chords Web, click **Visualize Now**, then **Serial**.
+Select the Arduino's port and click **Connect**. With ``OUT`` wired to ``A0``, look at **Channel 1**.
 
 .. figure:: ../../../software/chords/chords-web/media/chords_emg_signal.*
     :align: center
