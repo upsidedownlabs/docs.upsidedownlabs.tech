@@ -57,7 +57,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
-    <meta name="docbuild:last-update" content="Nov 30, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 11, 2026"/>
   </head>
   
   
@@ -634,12 +634,14 @@
 <p><span class="sd-sphinx-override sd-badge sd-bg-danger sd-bg-text-danger">v0.2</span></p>
 <section id="overview">
 <h2>Overview<a class="headerlink" href="#overview" title="Link to this heading">#</a></h2>
-<p>Muscle BioAmp Patchy is a wearable ElectroMyoGraphy or EMG sensor that snaps directly to gel electrodes and connects to your
-muscle like a patch. It comes with reverse polarity projection, power indicator, onboard snap connectors, and Upside Down Labs’
-powerful BioAmp sensing technology for precise muscle signal recording. This enables you to easily integrate this sensor in your EMG-
-based Human-Computer Interface (HCI) easily.</p>
+<p>Muscle BioAmp Patchy is a wearable electromyography (EMG) sensor. EMG records the small electrical
+signals your muscles make when you tighten them. Patchy snaps directly onto gel electrodes that stick
+to your skin, so you can wear it like a patch.</p>
+<p>Patchy has reverse polarity protection, a power indicator, and onboard snap connectors. It uses
+Upside Down Labs’ BioAmp sensing technology to record muscle signals precisely. You can use those
+signals as input for a human-computer interface (HCI), such as a game you control by flexing a muscle.</p>
 <figure class="align-center">
-<img alt="../../../_images/Patchy-All-Colors.jpg" src="../../../_images/Patchy-All-Colors.jpg" />
+<img alt="Muscle BioAmp Patchy boards in several colors." src="../../../_images/Patchy-All-Colors.jpg" />
 </figure>
 </section>
 <section id="features-specifications">
@@ -685,21 +687,21 @@ based Human-Computer Interface (HCI) easily.</p>
 </section>
 <section id="hardware">
 <h2>Hardware<a class="headerlink" href="#hardware" title="Link to this heading">#</a></h2>
-<p>Images below shows a quick overview of the hardware design.</p>
+<p>The images below show the hardware design.</p>
 <figure class="align-center" id="id2">
-<a class="reference internal image-reference" href="../../../_images/PCB-Front.png"><img alt="../../../_images/PCB-Front.png" src="../../../_images/PCB-Front.png" style="width: 60%;" /></a>
+<a class="reference internal image-reference" href="../../../_images/PCB-Front.png"><img alt="Front PCB layout showing the IN+ and IN- snap mounting holes and the VCC, GND, OUT, and REF pin labels." src="../../../_images/PCB-Front.png" style="width: 60%;" /></a>
 <figcaption>
 <p><span class="caption-text">PCB Front</span><a class="headerlink" href="#id2" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <figure class="align-center" id="id3">
-<a class="reference internal image-reference" href="../../../_images/PCB-Back.png"><img alt="../../../_images/PCB-Back.png" src="../../../_images/PCB-Back.png" style="width: 60%;" /></a>
+<a class="reference internal image-reference" href="../../../_images/PCB-Back.png"><img alt="Rear PCB layout showing the two electrode snap mounting holes and the REF, OUT, GND, and VCC pin labels." src="../../../_images/PCB-Back.png" style="width: 60%;" /></a>
 <figcaption>
 <p><span class="caption-text">PCB Back</span><a class="headerlink" href="#id3" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <figure class="align-center" id="id4">
-<a class="reference internal image-reference" href="../../../_images/Muscle-BioAmp-Patchy-Assembled-Front.png"><img alt="../../../_images/Muscle-BioAmp-Patchy-Assembled-Front.png" src="../../../_images/Muscle-BioAmp-Patchy-Assembled-Front.png" style="width: 60%;" /></a>
+<a class="reference internal image-reference" href="../../../_images/patchy-assembled-board-guide.jpg"><img alt="Both faces of the assembled red Patchy board, showing the electrode snaps, components, and pin header." src="../../../_images/patchy-assembled-board-guide.jpg" style="width: 60%;" /></a>
 <figcaption>
 <p><span class="caption-text">Assembled PCB</span><a class="headerlink" href="#id4" title="Link to this image">#</a></p>
 </figcaption>
@@ -708,7 +710,7 @@ based Human-Computer Interface (HCI) easily.</p>
 <section id="contents-of-the-kit">
 <h2>Contents of the kit<a class="headerlink" href="#contents-of-the-kit" title="Link to this heading">#</a></h2>
 <figure class="align-center">
-<img alt="../../../_images/kit-contents4.png" src="../../../_images/kit-contents4.png" />
+<img alt="One Patchy board, one cable with a four-position Patchy plug, three Arduino leads and a separate reference snap, six gel electrodes, and four alcohol swabs." src="../../../_images/kit-contents.jpg" />
 </figure>
 <p>We have made a complete unboxing video of the kit. Please find the link below:</p>
 <div class="video_wrapper align-center" style="padding-bottom: 56.250000%; padding-top: 30px; position: relative; text-align: center; width: 100%">
@@ -724,12 +726,18 @@ based Human-Computer Interface (HCI) easily.</p>
 </ul>
 </li>
 </ol>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Use Arduino IDE 2.3.8 or newer to upload your sketch in Step 6. To follow the built-in Serial
+Plotter walkthrough in Step 7, switch to Arduino IDE 1.8.19. The walkthrough uses the older plotter,
+so the menus and controls shown there match that version.</p>
+</div>
 <figure class="align-center">
 <img alt="Arduino IDE v1.8.19 (legacy IDE)" src="../../../_images/arduino-ide.png" />
 </figure>
 <ol class="arabic" start="2">
 <li><p><strong>Chords Web Visualizer</strong></p>
-<p>Use <a class="reference external" href="https://chords.upsidedownlabs.tech">Chords Web</a>, our custom web interface designed to visualize biopotential signals data directly in your browser. <cite>(Plug-and-play signal visualization directly in any modern web browser.)</cite> Flash the <a class="reference external" href="https://github.com/upsidedownlabs/chords-arduino-firmware">Chords-Arduino-Firmware</a> on your board to visualize signals on Chords Web.</p>
+<p>Use <a class="reference external" href="https://chords.upsidedownlabs.tech">Chords Web</a> to visualize biopotential signals in your browser. To use it, upload <a class="reference external" href="https://github.com/upsidedownlabs/chords-arduino-firmware">Chords Arduino Firmware</a> in Step 6 instead of the Arduino Serial Plotter examples.</p>
 <figure class="align-center" id="id5">
 <img alt="Chords Web Landing Page" src="../../../_images/chords_landing_page.png" />
 <figcaption>
@@ -747,103 +755,190 @@ based Human-Computer Interface (HCI) easily.</p>
 </section>
 <section id="using-the-kit">
 <h2>Using the kit<a class="headerlink" href="#using-the-kit" title="Link to this heading">#</a></h2>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Unplug the laptop charger and disconnect any mains-powered peripherals from
+the setup before connecting Arduino USB or placing any electrodes on your skin. Keep
+the laptop on battery while recording. Complete wiring, USB connections, and uploads
+with all pads off your body. Remove all three pads before changing wiring, connecting
+or disconnecting USB, or uploading again. Remove the pads and disconnect Arduino USB
+before reconnecting the charger or mains-powered peripherals.</p>
+</div>
 <section id="step-1-connect-reference-cable">
 <h3>Step 1: Connect reference cable<a class="headerlink" href="#step-1-connect-reference-cable" title="Link to this heading">#</a></h3>
-<p>Connect the reference cable to the Muscle BioAmp Patchy as shown in the diagram.</p>
-<figure class="align-center">
-<img alt="../../../_images/ref-cable-connection.png" src="../../../_images/ref-cable-connection.png" />
+<ol class="arabic">
+<li><p>Orient the <strong>supplied cable plug</strong> to match the labels printed on the Patchy board.
+On the supplied four-wire cable shown here, red connects to <code class="docutils literal notranslate"><span class="pre">VCC</span></code>, black to <code class="docutils literal notranslate"><span class="pre">GND</span></code>,
+yellow to <code class="docutils literal notranslate"><span class="pre">OUT</span></code>, and white (the reference snap lead) to <code class="docutils literal notranslate"><span class="pre">REF</span></code>.</p>
+<figure class="compact-photo align-center" id="id6">
+<img alt="Patchy board and cable connector held next to each other, with the connector facing the board pin header." src="../../../_images/ref-cable-connection.jpg" />
+<figcaption>
+<p><span class="caption-text">Orient the plug before fitting it to the board.</span><a class="headerlink" href="#id6" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
+</li>
+<li><p>Push the plug onto the header so all four pins are engaged. The white wire ends in the loose
+snap for the reference electrode.</p>
+<figure class="align-center" id="id7">
+<img alt="Supplied cable plugged into the Patchy header at VCC, GND, OUT, and REF, with the separate reference snap visible." src="../../../_images/patchy-electrode-connection.webp" />
+<figcaption>
+<p><span class="caption-text">Cable fully seated, with the separate reference snap ready for its gel electrode.</span><a class="headerlink" href="#id7" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</li>
+</ol>
 </section>
 <section id="step-2-connecting-sensor-to-gel-electrodes">
 <h3>Step 2: Connecting sensor to gel electrodes<a class="headerlink" href="#step-2-connecting-sensor-to-gel-electrodes" title="Link to this heading">#</a></h3>
-<p>Snap the Muscle BioAmp Patchy on the gel electrodes (Don’t peel the plastic backing from the electrodes at this moment).</p>
-<figure class="align-center">
-<a class="reference internal image-reference" href="../../../_images/patchy-electrode-connection.png"><img alt="../../../_images/patchy-electrode-connection.png" src="../../../_images/patchy-electrode-connection.png" style="width: 80%;" /></a>
-</figure>
+<ol class="arabic simple">
+<li><p>Snap one gel electrode onto the sensor’s <code class="docutils literal notranslate"><span class="pre">IN+</span></code> connector and a second gel electrode onto its <code class="docutils literal notranslate"><span class="pre">IN-</span></code> connector.</p></li>
+<li><p>Snap a third gel electrode onto the loose reference snap at the end of the white
+<code class="docutils literal notranslate"><span class="pre">REF</span></code> lead. Leave the backing on all three pads until Step 7.</p></li>
+</ol>
+<div class="pst-scrollable-table-container"><table class="table" id="id9">
+<caption><span class="caption-text">Electrode connections (schematic, independent of board orientation)</span><a class="headerlink" href="#id9" title="Link to this table">#</a></caption>
+<thead>
+<tr class="row-odd"><th class="head"><p>Connection on Patchy</p></th>
+<th class="head"><p>Where the gel pad snaps on</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">IN+</span></code> and <code class="docutils literal notranslate"><span class="pre">IN-</span></code></p></td>
+<td><p>Two snaps on the board, one pad per snap</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">REF</span></code> via the white wire</p></td>
+<td><p>One separate snap at the end of the cable, one pad</p></td>
+</tr>
+</tbody>
+</table>
+</div>
 </section>
 <section id="step-3-skin-preparation">
 <h3>Step 3: Skin Preparation<a class="headerlink" href="#step-3-skin-preparation" title="Link to this heading">#</a></h3>
 <p>Apply Nuprep Skin Preparation Gel on the skin surface where electrodes would be placed to remove dead skin cells and clean the skin from dirt. After rubbing the skin surface thoroughly, clean it with an alcohol wipe or a wet wipe.</p>
 <p>For more information, please check out detailed step by step <a class="reference internal" href="../../../guides/usage-guides/skin-preparation/index.html#skin-preparation"><span class="std std-ref">Skin Preparation Guide</span></a>.</p>
 </section>
-<section id="step-4-electrode-placements">
-<h3>Step 4: Electrode Placements<a class="headerlink" href="#step-4-electrode-placements" title="Link to this heading">#</a></h3>
-<p>Now peel off the plastic backing from the gel electrodes and place the Muscle BioAmp Patchy on the targeted muscle and the reference on the bony part of your elbow as shown in the diagram.</p>
-<figure class="align-center">
-<img alt="../../../_images/patchy-on-hand.png" src="../../../_images/patchy-on-hand.png" />
+<section id="step-4-check-the-electrode-placement">
+<h3>Step 4: Check the electrode placement<a class="headerlink" href="#step-4-check-the-electrode-placement" title="Link to this heading">#</a></h3>
+<p>Use this step to find where the pads will go. Keep all three pads off your skin until
+the wiring and upload are complete in Steps 5 and 6.</p>
+<p>Use the photo below to check the placement: the two pads on the board sit over the forearm muscle,
+and the pad on the loose reference snap sits at the elbow. The photo uses a separate red reference
+lead. With the supplied cable from Step 1, use the white <code class="docutils literal notranslate"><span class="pre">REF</span></code> lead instead.</p>
+<p>This setup records surface EMG from forearm muscles. To record from another muscle, place <code class="docutils literal notranslate"><span class="pre">IN+</span></code> and
+<code class="docutils literal notranslate"><span class="pre">IN-</span></code> over that muscle and place <code class="docutils literal notranslate"><span class="pre">REF</span></code> on a bony area.</p>
+<figure class="align-center" id="id10">
+<img alt="Patchy attached to two gel electrodes over the forearm, with a separate reference electrode on the bony part of the elbow." src="../../../_images/patchy-on-hand.webp" />
+<figcaption>
+<p><span class="caption-text">Forearm electrode placement with the reference on the elbow.</span><a class="headerlink" href="#id10" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>In this demonstration we are recording EMG signals from the ulnar nerve, but you can record EMG from other areas as well (biceps, triceps, legs, jaw etc) as per your project requirements. Just make sure to place the IN+, IN- electrodes on the targeted muscle and REF on a bony part.</p>
-</div>
 </section>
 <section id="step-5-connect-arduino-uno-r3">
 <h3>Step 5: Connect Arduino UNO R3<a class="headerlink" href="#step-5-connect-arduino-uno-r3" title="Link to this heading">#</a></h3>
-<p>Connect <code class="docutils literal notranslate"><span class="pre">VCC</span></code> to <code class="docutils literal notranslate"><span class="pre">5V</span></code>, <code class="docutils literal notranslate"><span class="pre">GND</span></code> to <code class="docutils literal notranslate"><span class="pre">GND</span></code>, and <code class="docutils literal notranslate"><span class="pre">OUT</span></code> to <code class="docutils literal notranslate"><span class="pre">Analog</span> <span class="pre">pin</span> <span class="pre">A0</span></code> of your Arduino UNO via jumper cables provided by us. If you are connecting <code class="docutils literal notranslate"><span class="pre">OUT</span></code> to any other analog pin, then you will have to change the INPUT PIN in the arduino sketch accordingly.</p>
-<figure class="align-center" id="id6">
-<img alt="../../../_images/pathcy-arduino-connections.png" src="../../../_images/pathcy-arduino-connections.png" />
+<p>With USB unplugged and all pads off your skin, look for these labels on the Arduino UNO R3.
+Connect the three wires shown in the wiring diagram:</p>
+<ul class="simple">
+<li><p><strong>Red</strong>, from Patchy <code class="docutils literal notranslate"><span class="pre">VCC</span></code>: Arduino <code class="docutils literal notranslate"><span class="pre">5V</span></code>.</p></li>
+<li><p><strong>Black</strong>, from Patchy <code class="docutils literal notranslate"><span class="pre">GND</span></code>: Arduino <code class="docutils literal notranslate"><span class="pre">GND</span></code>.</p></li>
+<li><p><strong>Yellow</strong>, from Patchy <code class="docutils literal notranslate"><span class="pre">OUT</span></code>: Arduino analog pin <code class="docutils literal notranslate"><span class="pre">A0</span></code>.</p></li>
+</ul>
+<p>Use the supplied jumper cables. The white wire goes to the reference electrode, not to the Arduino.
+If you connect <code class="docutils literal notranslate"><span class="pre">OUT</span></code> to a different analog input, select the matching channel in Chords Web
+or change <code class="docutils literal notranslate"><span class="pre">INPUT_PIN</span></code> in the Serial Plotter sketch.</p>
+<figure class="align-center" id="id12">
+<img alt="Wiring diagram showing Patchy VCC to Arduino Uno 5V, GND to GND, and OUT to A0, with the reference electrode at the elbow." src="../../../_images/pathcy-arduino-connections.jpeg" />
 <figcaption>
-<p><span class="caption-text">Connections with Arduino UNO R3</span><a class="headerlink" href="#id6" title="Link to this image">#</a></p>
+<p><span class="caption-text">Connections with Arduino UNO R3</span><a class="headerlink" href="#id12" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>For demonstration purposes we are showing connections of the sensor with Arduino UNO R3 but you can use any other development board or a standalone ADC of your choice.</p>
+<p>This wiring example is for an Arduino UNO R3. If you use a different board or an analog-to-digital converter (ADC), check its pin labels and voltage limits before copying these connections.</p>
 </div>
 </section>
 <section id="step-6-upload-the-code">
 <h3>Step 6: Upload the code<a class="headerlink" href="#step-6-upload-the-code" title="Link to this heading">#</a></h3>
-<ul class="simple">
-<li><p>Connect your <strong>Arduino UNO Development Board</strong> to your laptop using the USB cable.</p></li>
-<li><p>Copy paste any one of the arduino sketches given below in <code class="docutils literal notranslate"><span class="pre">Arduino</span> <span class="pre">IDE</span> <span class="pre">latest</span> <span class="pre">version</span> <span class="pre">(v2.3.8+)</span></code>:</p></li>
-</ul>
-<p><span class="fab fa-github pst-color-primary"></span> <a class="reference external" href="https://github.com/upsidedownlabs/Muscle-BioAmp-Arduino-Firmware/blob/main/02_EMG_Filter/02_EMG_Filter.ino">EMG Filter</a></p>
-<p><span class="fab fa-github pst-color-primary"></span> <a class="reference external" href="https://github.com/upsidedownlabs/Muscle-BioAmp-Arduino-Firmware/blob/main/03_EMG_Envelope/03_EMG_Envelope.ino">EMG Envelope</a></p>
-<figure class="align-center">
-<img alt="../../../_images/setup.png" src="../../../_images/setup.png" />
-</figure>
-<ul class="simple">
-<li><p>Go to <code class="docutils literal notranslate"><span class="pre">Tools</span></code> menu, navigate to <code class="docutils literal notranslate"><span class="pre">Board</span></code>, and select <strong>Arduino UNO Development Board</strong> (UNO R3/ R4/ Minima/ WiFi or any other board).</p></li>
-<li><p>In the same menu, select the <code class="docutils literal notranslate"><span class="pre">Port</span></code> to which your Arduino Uno is connected.</p></li>
-<li><p><strong>Tip:</strong> To find the correct <strong>COM Port</strong>, disconnect your board and reopen the menu. The entry that disappears should be the right COM port.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">Upload</span></code> the code.</p></li>
-</ul>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
-<p>For the best signal acquisition, ensure your laptop is not connected to a charger and maintain a distance of at least 5m from any AC appliances, read more about <a class="reference internal" href="../../../guides/troubleshoot/tips/index.html#tips-for-best-signal-acquisition"><span class="std std-ref">Tips for better signal acquisition</span></a>.</p>
+<p>Keep all pads off your skin while connecting Arduino USB, checking the port,
+and uploading. Confirm the laptop is running on battery with the charger and
+mains-powered peripherals disconnected before connecting Arduino USB.</p>
+</div>
+<ul class="simple">
+<li><p>Connect your <strong>Arduino UNO R3</strong> to your laptop using the USB cable.</p></li>
+<li><p>Choose the sketch for the viewer you want to use, then open it in Arduino IDE 2.3.8 or newer.</p>
+<ul>
+<li><p><strong>Chords Web:</strong> For the Arduino UNO R3 shown in Step 5, use the
+<a class="reference external" href="https://github.com/upsidedownlabs/Chords-Arduino-Firmware/blob/main/AVR-NANO-UNO-MEGA/AVR-NANO-UNO-MEGA.ino">Chords sketch for Arduino UNO R3</a>.
+Near the top of the sketch, remove the leading <code class="docutils literal notranslate"><span class="pre">//</span></code> from <code class="docutils literal notranslate"><span class="pre">#define</span> <span class="pre">BOARD_UNO_R3</span></code>.
+Leave all the other board choices commented out.
+For a different board, find its sketch in the
+<a class="reference external" href="https://github.com/upsidedownlabs/Chords-Arduino-Firmware#supported-boards">Chords Arduino Firmware supported boards table</a>.</p></li>
+<li><p><strong>Arduino Serial Plotter:</strong> Choose one of the two EMG sketches below.</p>
+<ul>
+<li><p><span class="fab fa-github pst-color-primary"></span>
+<a class="reference external" href="https://github.com/upsidedownlabs/Muscle-BioAmp-Arduino-Firmware/blob/main/02_EMG_Filter/02_EMG_Filter.ino">EMG Filter</a>
+shows the filtered EMG waveform.</p></li>
+<li><p><span class="fab fa-github pst-color-primary"></span>
+<a class="reference external" href="https://github.com/upsidedownlabs/Muscle-BioAmp-Arduino-Firmware/blob/main/03_EMG_Envelope/03_EMG_Envelope.ino">EMG Envelope</a>
+shows a filtered waveform and a smoother trace of its amplitude as you flex and relax.</p></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><p>Go to <code class="docutils literal notranslate"><span class="pre">Tools</span></code> &gt; <code class="docutils literal notranslate"><span class="pre">Board</span></code> and select <strong>Arduino Uno</strong> for the UNO R3. If you’re using
+another board, select its matching entry.</p></li>
+<li><p>In <code class="docutils literal notranslate"><span class="pre">Tools</span></code> &gt; <code class="docutils literal notranslate"><span class="pre">Port</span></code>, select the serial port for your board.</p></li>
+<li><p><strong>Tip:</strong> If several ports are listed, unplug Arduino USB and note which entry disappears.
+With the laptop still on battery and the pads off your skin, reconnect Arduino USB and
+select the port that reappears.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Upload</span></code> the code.</p></li>
+</ul>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>For better signal acquisition, stay at least 5 meters from AC-powered appliances. See <a class="reference internal" href="../../../guides/troubleshoot/tips/index.html#tips-for-best-signal-acquisition"><span class="std std-ref">Tips for better signal acquisition</span></a>.</p>
 </div>
 </section>
 <section id="step-7-visualizing-the-emg-signals">
 <h3>Step 7: Visualizing the EMG signals<a class="headerlink" href="#step-7-visualizing-the-emg-signals" title="Link to this heading">#</a></h3>
-<ol class="arabic">
-<li><p><strong>Using Chords Web</strong></p>
-<p>For visualizing the EMG signals, use <a class="reference external" href="https://chords.upsidedownlabs.tech/">Chords Web</a> for quick and hassle-free real-time bio-potential signals visualization right from your browser, without installing any software.</p>
-</li>
-</ol>
-<figure class="align-center" id="id7">
+<p>Once the upload finishes, leave the Arduino USB cable connected and keep the laptop on
+battery with its charger and mains-powered peripherals unplugged. Peel the backing off
+the two pads on Patchy and place them over the forearm muscle. Peel the backing off the
+separate reference pad and place it on the bony part of your elbow as shown in Step 4.</p>
+<section id="using-chords-web">
+<h4>Using Chords Web<a class="headerlink" href="#using-chords-web" title="Link to this heading">#</a></h4>
+<p>For quick real-time visualization right from your browser, open
+<a class="reference external" href="https://chords.upsidedownlabs.tech/">Chords Web</a>. Close any Arduino Serial Monitor or
+Serial Plotter window using the port. In Chords Web, click <strong>Visualize Now</strong>, then <strong>Serial</strong>.
+Select the Arduino’s port and click <strong>Connect</strong>. With <code class="docutils literal notranslate"><span class="pre">OUT</span></code> wired to <code class="docutils literal notranslate"><span class="pre">A0</span></code>, look at <strong>Channel 1</strong>.</p>
+<figure class="align-center" id="id13">
 <img alt="Visualizing EMG signals on Chords Web" src="../../../_images/chords_emg_signal.png" />
 <figcaption>
-<p><span class="caption-text">Visualizing EMG signals on Chords Web</span><a class="headerlink" href="#id7" title="Link to this image">#</a></p>
+<p><span class="caption-text">Visualizing EMG signals on Chords Web</span><a class="headerlink" href="#id13" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>Now flex your arm to visualize the muscle signals in real-time on your laptop.</p>
-<ol class="arabic" start="2">
-<li><p><strong>Using Arduino legacy v1.8.19</strong></p>
-<p>To visualize the signal on Arduino v1.8.19 we will use inbuilt Serial Plotter:</p>
-</li>
-</ol>
+<p>Try making a fist and then relaxing your hand. Watch how the trace changes as the muscles in your
+forearm tighten and relax.</p>
+</section>
+<section id="using-arduino-legacy-v1-8-19">
+<h4>Using Arduino legacy v1.8.19<a class="headerlink" href="#using-arduino-legacy-v1-8-19" title="Link to this heading">#</a></h4>
+<p>To visualize the signal on Arduino v1.8.19, use the built-in Serial Plotter.</p>
 <ul class="simple">
-<li><p>Navigate to (<code class="docutils literal notranslate"><span class="pre">Tools</span></code> &gt; <code class="docutils literal notranslate"><span class="pre">Board</span></code>) and select your Development board or Arduino UNO Board (if not detected automatically).</p></li>
+<li><p>If needed, select your board under <code class="docutils literal notranslate"><span class="pre">Tools</span></code> &gt; <code class="docutils literal notranslate"><span class="pre">Board</span></code> and the same serial port you used
+for upload under <code class="docutils literal notranslate"><span class="pre">Tools</span></code> &gt; <code class="docutils literal notranslate"><span class="pre">Port</span></code>.</p></li>
 <li><p>Open the Serial Plotter (<code class="docutils literal notranslate"><span class="pre">Tools</span></code> &gt; <code class="docutils literal notranslate"><span class="pre">Serial</span> <span class="pre">Plotter</span></code> or <code class="docutils literal notranslate"><span class="pre">Ctrl+Shift+L</span></code>) to visualize the EMG signals.</p></li>
 <li><p>Once the Serial Plotter is open, ensure the baud rate is set to <code class="docutils literal notranslate"><span class="pre">115200</span></code>.</p></li>
 <li><p>Now flex your arm to visualize the muscle signals in real time on your laptop.</p></li>
 </ul>
-<figure class="align-center" id="id8">
-<img alt="Visualizing EMG signals on Arduino IDE v1.8.x" src="../../../_images/patchy-emg.png" />
+<figure class="align-center" id="id14">
+<img alt="Forearm recording setup with Patchy, an Arduino Uno, and the EMG trace on a laptop." src="../../../_images/patchy-emg.jpeg" />
 <figcaption>
-<p><span class="caption-text">Visualizing EMG signals on Arduino IDE v1.8.x</span><a class="headerlink" href="#id8" title="Link to this image">#</a></p>
+<p><span class="caption-text">Visualizing EMG signals on Arduino IDE v1.8.x</span><a class="headerlink" href="#id14" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
+</section>
 </section>
 <section id="video-tutorial">
 <h3>Video Tutorial<a class="headerlink" href="#video-tutorial" title="Link to this heading">#</a></h3>
@@ -910,10 +1005,14 @@ based Human-Computer Interface (HCI) easily.</p>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#step-1-connect-reference-cable">Step 1: Connect reference cable</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#step-2-connecting-sensor-to-gel-electrodes">Step 2: Connecting sensor to gel electrodes</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#step-3-skin-preparation">Step 3: Skin Preparation</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#step-4-electrode-placements">Step 4: Electrode Placements</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#step-4-check-the-electrode-placement">Step 4: Check the electrode placement</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#step-5-connect-arduino-uno-r3">Step 5: Connect Arduino UNO R3</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#step-6-upload-the-code">Step 6: Upload the code</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#step-7-visualizing-the-emg-signals">Step 7: Visualizing the EMG signals</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#step-7-visualizing-the-emg-signals">Step 7: Visualizing the EMG signals</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#using-chords-web">Using Chords Web</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#using-arduino-legacy-v1-8-19">Using Arduino legacy v1.8.19</a></li>
+</ul>
+</li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#video-tutorial">Video Tutorial</a></li>
 </ul>
 </li>
@@ -1011,7 +1110,7 @@ based Human-Computer Interface (HCI) easily.</p>
     <div class="footer-items__end">
       
         <div class="footer-item"><p class="last-updated">
-  Last updated on Nov 30, 2026.
+  Last updated on Dec 11, 2026.
   <br/>
 </p></div>
       
