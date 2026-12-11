@@ -136,7 +136,12 @@ Software requirements
 Using the kit
 ****************
 
-.. warning:: Before attaching electrodes or connecting the Arduino to the laptop by USB, unplug the laptop charger and disconnect any mains-powered peripherals from the setup. Keep the laptop on battery while the electrodes are attached, including during uploads, reconnections, and recording. Remove the electrodes and disconnect Arduino USB before reconnecting the charger or mains-powered peripherals.
+.. warning:: Unplug the laptop charger and disconnect any mains-powered peripherals from
+   the setup before connecting Arduino USB or placing any electrodes on your skin. Keep
+   the laptop on battery while recording. Complete wiring, USB connections, and uploads
+   with all pads off your body. Remove all three pads before changing wiring, connecting
+   or disconnecting USB, or uploading again. Remove the pads and disconnect Arduino USB
+   before reconnecting the charger or mains-powered peripherals.
 
 Step 1: Connect reference cable
 =================================
@@ -173,7 +178,18 @@ Step 2: Connecting sensor to gel electrodes
 ================================================
 
 1. Snap one gel electrode onto the sensor's ``IN+`` connector and a second gel electrode onto its ``IN-`` connector.
-2. Leave the plastic backing on both electrodes until Step 4.
+2. Snap a third gel electrode onto the loose reference snap at the end of the white
+   ``REF`` lead. Leave the backing on all three pads until Step 7.
+
+.. list-table:: Electrode connections (schematic, independent of board orientation)
+   :header-rows: 1
+
+   * - Connection on Patchy
+     - Where the gel pad snaps on
+   * - ``IN+`` and ``IN-``
+     - Two snaps on the board, one pad per snap
+   * - ``REF`` via the white wire
+     - One separate snap at the end of the cable, one pad
 
 Step 3: Skin Preparation
 =============================
@@ -182,11 +198,11 @@ Apply Nuprep Skin Preparation Gel on the skin surface where electrodes would be 
 
 For more information, please check out detailed step by step :ref:`skin-preparation`.
 
-Step 4: Electrode Placements
-==============================
+Step 4: Check the electrode placement
+=======================================
 
-1. Peel the plastic backing off the two gel electrodes attached to the sensor. Place both electrodes over the forearm muscle you want to record from.
-2. Snap a third gel electrode onto the reference cable. Peel off its plastic backing and place the reference electrode on the bony part of your elbow.
+Use this step to find where the pads will go. Keep all three pads off your skin until
+the wiring and upload are complete in Steps 5 and 6.
 
 Use the photo below to check the placement: the two pads on the board sit over the forearm muscle,
 and the pad on the loose reference snap sits at the elbow. The photo uses a separate red reference
@@ -214,14 +230,16 @@ This setup records surface EMG from forearm muscles. To record from another musc
 Step 5: Connect Arduino UNO R3
 =================================
 
-Look for these labels on the Arduino UNO R3. Connect the three wires shown in the wiring diagram:
+With USB unplugged and all pads off your skin, look for these labels on the Arduino UNO R3.
+Connect the three wires shown in the wiring diagram:
 
 - **Red**, from Patchy ``VCC``: Arduino ``5V``.
 - **Black**, from Patchy ``GND``: Arduino ``GND``.
 - **Yellow**, from Patchy ``OUT``: Arduino analog pin ``A0``.
 
 Use the supplied jumper cables. The white wire goes to the reference electrode, not to the Arduino.
-If you connect ``OUT`` to a different analog input, change the input pin in the Arduino sketch to match.
+If you connect ``OUT`` to a different analog input, select the matching channel in Chords Web
+or change ``INPUT_PIN`` in the Serial Plotter sketch.
 
 .. figure:: media/pathcy-arduino-connections.*
     :align: center
@@ -234,25 +252,35 @@ If you connect ``OUT`` to a different analog input, change the input pin in the 
 Step 6: Upload the code
 ===========================
 
-.. warning:: Confirm the laptop is running on battery with the charger and mains-powered peripherals disconnected before connecting or reconnecting Arduino USB.
+.. warning:: Keep all pads off your skin while connecting Arduino USB, checking the port,
+   and uploading. Confirm the laptop is running on battery with the charger and
+   mains-powered peripherals disconnected before connecting Arduino USB.
 
-- Connect your **Arduino UNO Development Board** to your laptop using the USB cable. 
+- Connect your **Arduino UNO R3** to your laptop using the USB cable.
 
 - Choose the sketch for the viewer you want to use, then open it in Arduino IDE 2.3.8 or newer.
 
   - **Chords Web:** For the Arduino UNO R3 shown in Step 5, use the
     `Chords sketch for Arduino UNO R3 <https://github.com/upsidedownlabs/Chords-Arduino-Firmware/blob/main/AVR-NANO-UNO-MEGA/AVR-NANO-UNO-MEGA.ino>`_.
+    Near the top of the sketch, remove the leading ``//`` from ``#define BOARD_UNO_R3``.
+    Leave all the other board choices commented out.
     For a different board, find its sketch in the
     `Chords Arduino Firmware supported boards table <https://github.com/upsidedownlabs/Chords-Arduino-Firmware#supported-boards>`_.
   - **Arduino Serial Plotter:** Choose one of the two EMG sketches below.
-    
-:fab:`github;pst-color-primary` `EMG Filter <https://github.com/upsidedownlabs/Muscle-BioAmp-Arduino-Firmware/blob/main/02_EMG_Filter/02_EMG_Filter.ino>`_
 
-:fab:`github;pst-color-primary` `EMG Envelope <https://github.com/upsidedownlabs/Muscle-BioAmp-Arduino-Firmware/blob/main/03_EMG_Envelope/03_EMG_Envelope.ino>`_
+    - :fab:`github;pst-color-primary`
+      `EMG Filter <https://github.com/upsidedownlabs/Muscle-BioAmp-Arduino-Firmware/blob/main/02_EMG_Filter/02_EMG_Filter.ino>`_
+      shows the filtered EMG waveform.
+    - :fab:`github;pst-color-primary`
+      `EMG Envelope <https://github.com/upsidedownlabs/Muscle-BioAmp-Arduino-Firmware/blob/main/03_EMG_Envelope/03_EMG_Envelope.ino>`_
+      shows a filtered waveform and a smoother trace of its amplitude as you flex and relax.
 
-- Go to ``Tools`` menu, navigate to ``Board``, and select **Arduino UNO Development Board** (UNO R3/ R4/ Minima/ WiFi or any other board). 
-- In the same menu, select the ``Port`` to which your Arduino Uno is connected. 
-- **Tip:** If several ports are listed, unplug the Arduino USB cable and note which entry disappears. With the laptop still on battery, reconnect the Arduino and select the port that reappears.
+- Go to ``Tools`` > ``Board`` and select **Arduino Uno** for the UNO R3. If you're using
+  another board, select its matching entry.
+- In ``Tools`` > ``Port``, select the serial port for your board.
+- **Tip:** If several ports are listed, unplug Arduino USB and note which entry disappears.
+  With the laptop still on battery and the pads off your skin, reconnect Arduino USB and
+  select the port that reappears.
 - ``Upload`` the code.
 
 .. tip:: For better signal acquisition, stay at least 5 meters from AC-powered appliances. See :ref:`Tips for better signal acquisition <tips-for-best-signal-acquisition>`.
@@ -260,9 +288,18 @@ Step 6: Upload the code
 Step 7: Visualizing the EMG signals
 ======================================
 
-1. **Using Chords Web**
-   
-   For visualizing the EMG signals, use `Chords Web <https://chords.upsidedownlabs.tech/>`__ for quick and hassle-free real-time bio-potential signals visualization right from your browser, without installing any software.
+Once the upload finishes, leave the Arduino USB cable connected and keep the laptop on
+battery with its charger and mains-powered peripherals unplugged. Peel the backing off
+the two pads on Patchy and place them over the forearm muscle. Peel the backing off the
+separate reference pad and place it on the bony part of your elbow as shown in Step 4.
+
+Using Chords Web
+----------------
+
+For quick real-time visualization right from your browser, open
+`Chords Web <https://chords.upsidedownlabs.tech/>`__. Close any Arduino Serial Monitor or
+Serial Plotter window using the port. In Chords Web, click **Serial**, select the Arduino's
+port, and click **Connect**. With ``OUT`` wired to ``A0``, look at **Channel 1**.
 
 .. figure:: ../../../software/chords/chords-web/media/chords_emg_signal.*
     :align: center
@@ -275,11 +312,13 @@ Now flex your arm to visualize the muscle signals in real-time on your laptop.
 Try making a fist and then relaxing your hand. Watch how the trace changes as the muscles in your
 forearm tighten and relax.
 
-2. **Using Arduino legacy v1.8.19** 
-   
-   To visualize the signal on Arduino v1.8.19 we will use inbuilt Serial Plotter:
+Using Arduino legacy v1.8.19
+----------------------------
 
-- Navigate to (``Tools`` > ``Board``) and select your Development board or Arduino UNO Board (if not detected automatically).
+To visualize the signal on Arduino v1.8.19, use the built-in Serial Plotter.
+
+- If needed, select your board under ``Tools`` > ``Board`` and the same serial port you used
+  for upload under ``Tools`` > ``Port``.
 - Open the Serial Plotter (``Tools`` > ``Serial Plotter`` or ``Ctrl+Shift+L``) to visualize the EMG signals.
 - Once the Serial Plotter is open, ensure the baud rate is set to ``115200``.
 - Now flex your arm to visualize the muscle signals in real time on your laptop.
