@@ -133,10 +133,10 @@
       \hypersetup{pdfauthor={\@author}, pdftitle={\@title}}%
     \endgroup
     % Title and tagline
-    {\py@HeaderFamily\huge \@title\par}
+    {\py@HeaderFamily\huge\py@TitleColor \@title\par}
     \udlifset{tagline}{\vspace{2mm}{\raggedright\sffamily\large \udlget{tagline}\par}}{}%
     \vspace{3mm}
-    \rule{\textwidth}{0.4pt}\par
+    {\color{TitleColor}\rule{\textwidth}{0.8pt}}\par
     \vspace{5mm}
     % Overview (left half), product image (right half); same split as features/applications
     \begin{minipage}[c]{0.48\textwidth}

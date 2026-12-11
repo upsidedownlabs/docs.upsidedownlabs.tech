@@ -149,30 +149,33 @@ Step 1: Connect reference cable
 1. Orient the **supplied cable plug** to match the labels printed on the Patchy board.
    On the supplied four-wire cable shown here, red connects to ``VCC``, black to ``GND``,
    yellow to ``OUT``, and white (the reference snap lead) to ``REF``.
+
+   .. figure:: media/ref-cable-connection.jpg
+       :figclass: compact-photo
+       :align: center
+       :alt: Patchy board and cable connector held next to each other, with the connector facing the board pin header.
+
+       Orient the plug before fitting it to the board.
+
 2. Push the plug onto the header so all four pins are engaged. The white wire ends in the loose
    snap for the reference electrode.
 
-.. figure:: media/ref-cable-connection.jpg
-    :align: center
-    :alt: Patchy board and cable connector held next to each other, with the connector facing the board pin header.
+   .. only:: html
 
-    Orient the plug before fitting it to the board.
+       .. figure:: media/patchy-electrode-connection.webp
+           :align: center
+           :alt: Supplied cable plugged into the Patchy header at VCC, GND, OUT, and REF, with the separate reference snap visible.
 
-.. only:: html
+           Cable fully seated, with the separate reference snap ready for its gel electrode.
 
-    .. figure:: media/patchy-electrode-connection.webp
-        :align: center
-        :alt: Supplied cable plugged into the Patchy header at VCC, GND, OUT, and REF, with the separate reference snap visible.
+   .. only:: not html
 
-        Cable fully seated, with the separate reference snap ready for its gel electrode.
+       .. figure:: media/patchy-electrode-connection.jpg
+           :figclass: compact-photo
+           :align: center
+           :alt: Supplied cable plugged into the Patchy header at VCC, GND, OUT, and REF, with the separate reference snap visible.
 
-.. only:: not html
-
-    .. figure:: media/patchy-electrode-connection.jpg
-        :align: center
-        :alt: Supplied cable plugged into the Patchy header at VCC, GND, OUT, and REF, with the separate reference snap visible.
-
-        Cable fully seated, with the separate reference snap ready for its gel electrode.
+           Cable fully seated, with the separate reference snap ready for its gel electrode.
 
 Step 2: Connecting sensor to gel electrodes
 ================================================

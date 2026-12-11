@@ -93,7 +93,9 @@ with open('conf.yml', 'r') as conf_file:
 
 extensions = [
     "sphinx_design",
+    "pdf_layout",
     "sphinxcontrib.youtube",
+    "_extensions.pdf_video",
     "sphinx_copybutton",
     "sphinx.ext.todo",
 ]
@@ -227,6 +229,12 @@ html_context = {
 # -- Options for LaTeX output --
 latex_elements = {
     "papersize": "a4paper",
+    # Keep instructional figures at the point where readers need them.
+    "figure_align": "H",
+    "sphinxsetup": (
+        "TitleColor={RGB}{31,57,67},InnerLinkColor={RGB}{21,87,106},"
+        "OuterLinkColor={RGB}{21,87,106},TableRowColorHeader={RGB}{224,236,238}"
+    ),
     "preamble": open("_static/latex/preamble.tex").read() + "\n".join(latex_datasheets),
     "maketitle": "\\udlmaketitle",
     "tableofcontents": "\\udltableofcontents",
